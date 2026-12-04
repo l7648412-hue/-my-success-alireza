@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#087f5b">
+  <meta name="description" content="موفقیت من؛ برنامه‌ریزی روزانه، هدف‌ها و رشد فردی">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <title>موفقیت من | My Success</title>
+  <style>
+    :root{--accent:#087f5b;--bg:#f3f7f5;--panel:#fff;--text:#17251f;--muted:#718078;--line:#e2ebe6;--soft:#e6f4ee;--shadow:0 10px 28px #173c2b12}
+    body.dark{--bg:#101a16;--panel:#192720;--text:#eef8f1;--muted:#a3b6aa;--line:#2b3c33;--soft:#233d31;--shadow:0 10px 28px #0003}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,"Segoe UI",sans-serif;transition:.2s}
+    button,input,select{font:inherit}button{cursor:pointer;border:0}
+    .app{max-width:760px;margin:auto;padding:18px 16px 90px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 20px}
+    .brand{display:flex;align-items:center;gap:11px}.logo{width:46px;height:46px;border-radius:15px;background:var(--accent);display:grid;place-items:center;color:white;font-size:25px;box-shadow:var(--shadow)}
+    h1{font-size:20px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px}
+    .iconbtn{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:13px;padding:10px 12px}
+    .hero{background:linear-gradient(135deg,var(--accent),#174d3c);color:white;border-radius:22px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+    .hero h2{margin:0 0 8px;font-size:19px}.hero p{margin:0;color:#e0f5e9;font-size:13px;line-height:1.9}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+    .stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:var(--shadow)}
+    .stat strong{display:block;font-size:22px;color:var(--accent);margin-bottom:5px}.stat span{font-size:11px;color:var(--muted)}
+    .tabs{display:flex;gap:8px;overflow:auto;padding:3px 0 12px;scrollbar-width:none}
+    .tab{white-space:nowrap;border-radius:12px;background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 13px;font-size:13px}
+    .tab.active{background:var(--accent);border-color:var(--accent);color:white}
+    section{display:none}section.active{display:block}
+    .card{margin-bottom:12px}.card h3{margin:0 0 13px;font-size:16px}
+    .row{display:flex;gap:8px;align-items:center}.row>*:first-child{flex:1}
+    input,select{min-width:0;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);outline:none}
+    .primary{background:var(--accent);color:#fff;border-radius:12px;padding:12px 15px}
+    .secondary{background:var(--soft);color:var(--accent);border-radius:12px;padding:10px 12px}
+    .item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}
+    .item label{flex:1;font-size:14px;line-height:1.7}.item.done label{text-decoration:line-through;color:var(--muted)}
+    .item input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+    .delete{background:transparent;color:#d66b6b;padding:7px}
+    .muted{color:var(--muted);font-size:12px}.progress{height:9px;background:var(--soft);border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:var(--accent);border-radius:20px}
+    .quote{font-size:16px;line-height:2;font-weight:bold}.empty{color:var(--muted);font-size:13px;padding:12px 0}
+    .swatches{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.swatch{width:32px;height:32px;border-radius:50%;border:3px solid var(--panel);outline:1px solid var(--line)}
+    .devitem{padding:11px 0;border-bottom:1px solid var(--line)}.devitem:last-child{border:0}
+    .devtop{display:flex;justify-content:space-between;gap:8px;align-items:center}.devtop b{font-size:13px}
+    .badge{font-size:10px;color:var(--accent);background:var(--soft);border-radius:20px;padding:5px 8px}
+    .install{display:none;margin:0 0 14px;padding:12px;border-radius:14px;background:var(--soft);color:var(--text);font-size:12px;line-height:1.9}
+    footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+    @media(min-width:600px){.app{padding-top:28px}.hero{padding:25px}.stat{padding:18px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">✦</div><div><h1>موفقیت من</h1><div class="sub">هر روز، یک قدم به جلو</div></div></div>
+    <button class="iconbtn" id="themeToggle" aria-label="تغییر حالت">☾</button>
+  </header>
+  <div class="install" id="installBox">برای نصب برنامه، از منوی Chrome گزینهٔ «Install app» یا «افزودن به صفحهٔ اصلی» را انتخاب کن.</div>
+  <div class="hero"><h2>به مسیر موفقیتت خوش اومدی 🌱</h2><p>قرار نیست هر روز عالی باشی؛ فقط کافیه قدم کوچکی در مسیر هدفت برداری.</p></div>
+  <div class="stats">
+    <div class="stat"><strong id="taskCount">۰</strong><span>کارهای امروز</span></div>
+    <div class="stat"><strong id="doneCount">۰</strong><span>انجام‌شده</span></div>
+    <div class="stat"><strong id="goalCount">۰</strong><span>هدف فعال</span></div>
+  </div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="today">امروز</button><button class="tab" data-tab="goals">هدف‌ها</button><button class="tab" data-tab="growth">رشد فردی</button><button class="tab" data-tab="develop">توسعهٔ برنامه</button><button class="tab" data-tab="settings">تنظیمات</button>
+  </nav>
+  <section id="today" class="active">
+    <div class="card"><h3>کارهای امروز</h3><div class="row"><input id="taskInput" placeholder="مثلاً ۳۰ دقیقه مطالعه..." maxlength="90"><button class="primary" id="addTask">افزودن</button></div><div id="tasks"></div></div>
+    <div class="card"><h3>پیشرفت امروز</h3><div class="progress"><span id="todayBar" style="width:0%"></span></div><div class="muted" id="todayText">هنوز کاری ثبت نشده است.</div></div>
+  </section>
+  <section id="goals">
+    <div class="card"><h3>هدف‌های من</h3><div class="row"><input id="goalInput" placeholder="یک هدف مهم بنویس..." maxlength="90"><button class="primary" id="addGoal">ثبت</button></div><div id="goalsList"></div></div>
+  </section>
+  <section id="growth">
+    <div class="card"><h3>یادآوری امروز</h3><div class="quote" id="quote">موفقیت نتیجهٔ قدم‌های کوچک و پیوسته است.</div><button class="secondary" id="newQuote">جملهٔ بعدی</button></div>
+    <div class="card"><h3>مسیر یادگیری</h3><p class="muted">برای رشدت زمان بگذار؛ یادگیری برنامه‌نویسی، مطالعه و مهارت‌های تازه را به قدم‌های کوچک تقسیم کن.</p><div class="progress"><span style="width:35%"></span></div><div class="muted">پیشنهاد: هر روز ۲۰ دقیقه یادگیری متمرکز</div></div>
+  </section>
+  <section id="develop">
+    <div class="card"><h3>کارگاه توسعهٔ «موفقیت من»</h3><p class="muted">ایده‌ها و قابلیت‌هایی که دوست داری در نسخه‌های بعدی اضافه شوند اینجا ثبت کن.</p><div class="row"><input id="ideaInput" placeholder="ایدهٔ قابلیت جدید..." maxlength="100"><button class="primary" id="addIdea">ثبت ایده</button></div><div id="ideas"></div></div>
+  </section>
+  <section id="settings">
+    <div class="card"><h3>ظاهر برنامه</h3><p class="muted">رنگ اصلی</p><div class="swatches">
+      <button class="swatch" style="background:#087f5b" data-color="#087f5b" aria-label="سبز"></button><button class="swatch" style="background:#2563eb" data-color="#2563eb" aria-label="آبی"></button><button class="swatch" style="background:#7c3aed" data-color="#7c3aed" aria-label="بنفش"></button><button class="swatch" style="background:#db6b19" data-color="#db6b19" aria-label="نارنجی"></button><button class="swatch" style="background:#db2777" data-color="#db2777" aria-label="صورتی"></button><button class="swatch" style="background:#b08a16" data-color="#b08a16" aria-label="طلایی"></button>
+    </div><div class="row"><input type="color" id="customColor" value="#087f5b" aria-label="انتخاب رنگ دلخواه"><span class="muted">رنگ دلخواه</span></div><hr style="border:0;border-top:1px solid var(--line);margin:18px 0"><button class="secondary" id="exportData">پشتیبان‌گیری از اطلاعات</button> <button class="secondary" id="clearData">پاک‌کردن اطلاعات</button></div>
+    <div class="card"><h3>نصب روی گوشی</h3><p class="muted">پس از انتشار سایت روی نشانی HTTPS، از منوی Chrome گزینهٔ «Install app» یا «افزودن به صفحهٔ اصلی» را انتخاب کن.</p></div>
+  </section>
+  <footer>موفقیت من · نسخهٔ آغازین ۱.۰</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let tasks=read('ms_tasks',[]), goals=read('ms_goals',[]), ideas=read('ms_ideas',[]);
+const quotes=['موفقیت نتیجهٔ قدم‌های کوچک و پیوسته است.','به خودت فرصت یادگیری و بهترشدن بده.','امروز لازم نیست کامل باشی؛ فقط شروع کن.','ثبات، قدم‌های کوچک را به نتیجه‌های بزرگ تبدیل می‌کند.','هر مهارتی که امروز یاد می‌گیری، سرمایهٔ فردای توست.'];
+let qi=0;
+function save(){localStorage.setItem('ms_tasks',JSON.stringify(tasks));localStorage.setItem('ms_goals',JSON.stringify(goals));localStorage.setItem('ms_ideas',JSON.stringify(ideas));render()}
+function el(tag,cls,txt){let e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function render(){
+ $('tasks').replaceChildren(); if(!tasks.length)$('tasks').append(el('div','empty','هنوز کاری اضافه نکرده‌ای.'));
+ tasks.forEach((t,i)=>{let r=el('div','item'+(t.done?' done':''));let c=el('input');c.type='checkbox';c.checked=t.done;c.addEventListener('change',()=>{tasks[i].done=c.checked;save()});let l=el('label','',t.text);let d=el('button','delete','حذف');d.onclick=()=>{tasks.splice(i,1);save()};r.append(c,l,d);$('tasks').append(r)});
+ $('goalsList').replaceChildren();if(!goals.length)$('goalsList').append(el('div','empty','هنوز هدفی ثبت نشده است.'));
+ goals.forEach((g,i)=>{let w=el('div','devitem'),top=el('div','devtop'),b=el('b','',g.text),d=el('button','delete','حذف');d.onclick=()=>{goals.splice(i,1);save()};top.append(b,d);let p=el('div','progress'),s=el('span');s.style.width=g.done?'100%':'0%';p.append(s);let btn=el('button','secondary',g.done?'انجام شد ✓':'علامت‌گذاری به‌عنوان انجام‌شده');btn.onclick=()=>{goals[i].done=!goals[i].done;save()};w.append(top,p,btn);$('goalsList').append(w)});
+ $('ideas').replaceChildren();if(!ideas.length)$('ideas').append(el('div','empty','ایده‌هایت را اینجا جمع‌آوری کن.'));
+ ideas.forEach((x,i)=>{let w=el('div','devitem'),top=el('div','devtop'),b=el('b','',x.text),badge=el('span','badge',x.status);top.append(b,badge);let row=el('div','row');let sel=el('select');['ایده','در برنامه','در حال ساخت','انجام شد'].forEach(v=>{let o=el('option','',v);o.selected=v===x.status;sel.append(o)});sel.onchange=()=>{ideas[i].status=sel.value;save()};let del=el('button','delete','حذف');del.onclick=()=>{ideas.splice(i,1);save()};row.append(sel,del);w.append(top,row);$('ideas').append(w)});
+ let done=tasks.filter(x=>x.done).length,pct=tasks.length?Math.round(done/tasks.length*100):0;
+ $('taskCount').textContent=tasks.length.toLocaleString('fa-IR');$('doneCount').textContent=done.toLocaleString('fa-IR');$('goalCount').textContent=goals.filter(x=>!x.done).length.toLocaleString('fa-IR');$('todayBar').style.width=pct+'%';$('todayText').textContent=tasks.length?` ${pct.toLocaleString('fa-IR')}٪ از کارهای امروز انجام شده است.`:'هنوز کاری ثبت نشده است.';
+}
+function add(input,arr){let v=$(input).value.trim();if(!v)return;arr.push({text:v,done:false,status:'ایده'});$(input).value='';save()}
+$('addTask').onclick=()=>add('taskInput',tasks);$('taskInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addTask').click()});
+$('addGoal').onclick=()=>add('goalInput',goals);$('goalInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addGoal').click()});
+$('addIdea').onclick=()=>add('ideaInput',ideas);$('ideaInput').addEventListener('keydown',e=>{if(e.key==='Enter')$('addIdea').click()});
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab))});
+function setColor(c){document.documentElement.style.setProperty('--accent',c);localStorage.setItem('ms_color',c);$('customColor').value=c}
+document.querySelectorAll('.swatch').forEach(b=>b.onclick=()=>setColor(b.dataset.color));$('customColor').oninput=e=>setColor(e.target.value);
+function theme(dark){document.body.classList.toggle('dark',dark);localStorage.setItem('ms_dark',dark?'1':'0');$('themeToggle').textContent=dark?'☀':'☾'}
+$('themeToggle').onclick=()=>theme(!document.body.classList.contains('dark'));
+$('newQuote').onclick=()=>{$('quote').textContent=quotes[++qi%quotes.length]};
+$('exportData').onclick=()=>{let blob=new Blob([JSON.stringify({tasks,goals,ideas},null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='my-success-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('clearData').onclick=()=>{if(confirm('همهٔ کارها، هدف‌ها و ایده‌ها پاک شوند؟')){tasks=[];goals=[];ideas=[];save()}};
+setColor(localStorage.getItem('ms_color')||'#087f5b');theme(localStorage.getItem('ms_dark')==='1');render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
